@@ -1,0 +1,159 @@
+/* Yet Another Golf Game: public pages. One stylesheet, system fonts,
+   nothing loaded from anywhere else. */
+
+:root {
+  color-scheme: light dark;
+  --page: #fbf8f0;
+  --ink: #263326;
+  --soft: #55614f;
+  --rule: #cfc9b6;
+  --band: #263326;
+  --band-ink: #fbf8f0;
+  --link: #1d5a3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #161c17;
+    --ink: #ece8da;
+    --soft: #b0b6a6;
+    --rule: #3c463c;
+    --band: #2c3a2e;
+    --band-ink: #f3efe2;
+    --link: #9bd0a8;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 500 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-top: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+header .name {
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav { display: flex; gap: 20px; }
+
+a { color: var(--link); text-underline-offset: 3px; }
+nav a { font-weight: 600; padding: 6px 0; }
+nav a[aria-current="page"] { color: var(--ink); text-decoration: none; }
+
+a:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1 {
+  margin: 40px 0 6px;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin: 44px 0 8px;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+h3 {
+  margin: 26px 0 4px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 1.2em; }
+li { margin: 0 0 8px; }
+
+.meta { color: var(--soft); }
+.lead { font-size: 1.12rem; }
+
+/* What is kept, ruled like the inside of a scorecard. */
+table {
+  width: 100%;
+  margin: 14px 0 18px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--rule);
+}
+
+thead th {
+  background: var(--band);
+  color: var(--band-ink);
+  border-color: var(--band);
+  font-weight: 700;
+}
+
+tbody th { width: 34%; font-weight: 700; }
+.versions tbody td { width: 33%; }
+
+@media (max-width: 520px) {
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: auto; }
+  tbody tr { border: 1px solid var(--rule); margin-bottom: 10px; }
+  tbody th, tbody td { width: auto; border: 0; }
+  tbody th { padding-bottom: 0; }
+  tbody td { padding-top: 2px; }
+  .versions tbody th { padding-bottom: 6px; }
+  .versions tbody td { width: auto; }
+  .versions td::before {
+    content: attr(data-version);
+    display: block;
+    color: var(--soft);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+.contact {
+  margin: 18px 0 8px;
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+}
+
+.contact p:last-child { margin-bottom: 0; }
+
+footer .wrap {
+  margin-top: 56px;
+  padding-top: 14px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
